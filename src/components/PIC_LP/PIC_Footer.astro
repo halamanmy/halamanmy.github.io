@@ -1,32 +1,15 @@
+<!-- In-flow spacer so the fixed footer never covers the last section -->
+<div class="pic-footer-spacer" aria-hidden="true"></div>
+
 <footer class="pic-footer">
   <a
-    class="footer-badge"
+    class="pic-footer__link"
     href="https://naquib99.github.io/naquib_portfolio/"
     target="_blank"
     rel="noopener"
+    title="Halaman dibangunkan oleh Naquib"
   >
-    <span class="icon-container" aria-hidden="true">
-      <span class="initial-icon">●</span>
-      <span class="hover-icon">🍦</span>
-    </span>
-    <span class="footer-text">
-      &copy; 2025 Paman Ice Cream. Powered by&nbsp;<span class="footer-credit"
-        >Naquib</span
-      >. All rights reserved.
-    </span>
-  </a>
-
-  <a
-    class="footer-badge footer-badge--tiktok"
-    href="https://www.tiktok.com/@aiskrimkelapathailand"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="TikTok @aiskrimkelapathailand"
-  >
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-    </svg>
-    <span class="footer-text">@aiskrimkelapathailand</span>
+    &copy;2025 Paman Ice Cream. <span class="pic-footer__credit">naquib.dev</span>
   </a>
 </footer>
 
@@ -45,91 +28,45 @@
 </a>
 
 <style>
+  .pic-footer-spacer {
+    height: 56px;
+  }
+
+  /* Fixed, subtle pill pinned to the bottom of the viewport */
   .pic-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 2rem 1rem;
-    width: 100%;
-  }
-
-  .footer-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px 6px 8px;
-    background-color: #fff;
-    border: 1px solid var(--pic-line);
-    border-radius: 99px; /* Pill shape */
-    text-decoration: none;
-    color: var(--pic-ink-soft);
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .footer-badge--tiktok {
-    padding-left: 10px;
-  }
-
-  /* Icon Swap Logic */
-  .icon-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    color: var(--pic-green);
-  }
-
-  .initial-icon,
-  .hover-icon {
-    position: absolute;
-    transition: all 0.3s ease;
-  }
-
-  .hover-icon {
-    opacity: 0;
-    transform: translateY(10px) scale(0.5);
-  }
-
-  /* Hover States */
-  .footer-badge:hover {
-    border-color: var(--pic-green);
-    color: var(--pic-ink) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  }
-
-  .footer-badge:hover .initial-icon {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.5);
-  }
-
-  .footer-badge:hover .hover-icon {
-    opacity: 1;
-    transform: translateY(0) scale(1.2);
-  }
-
-  .footer-text {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 998;
+    border-radius: 99px;
+    background: rgba(20, 48, 27, 0.7);
+    color: #fff;
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
+    white-space: nowrap;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
   }
 
-  .footer-credit {
-    color: var(--pic-ink);
+  .pic-footer:hover,
+  .pic-footer:focus-within {
+    opacity: 1;
+  }
+
+  .pic-footer__link,
+  .pic-footer__link:hover {
+    display: block;
+    padding: 4px 12px;
+    color: #fff !important;
+    text-decoration: none;
+  }
+
+  .pic-footer__credit {
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: var(--pic-green);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-  }
-
-  .footer-badge:hover .footer-credit {
-    color: var(--pic-green-deep);
+    text-underline-offset: 2px;
   }
 
   /* ── Floating WhatsApp ───────────────────────────── */
@@ -159,12 +96,14 @@
   }
 
   @media (max-width: 760px) {
+    /* Sit bottom-left so it never collides with the WhatsApp button */
     .pic-footer {
-      padding-bottom: 88px; /* room for the FAB */
+      left: 16px;
+      bottom: calc(16px + 17px + env(safe-area-inset-bottom)); /* centred on the FAB */
+      transform: none;
     }
-    .footer-badge {
-      text-align: center;
-      border-radius: 16px; /* text wraps to two lines on phones */
+    .pic-footer-spacer {
+      height: 90px;
     }
     .pic-fab {
       display: grid;
