@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T09:25:57.153Z",
+  "title": "Design System: Paman Ice Cream",
+  "extensions": {
+    "scope": "Only the /pamanIceCream surface (PIC_Layout + src/components/PIC_LP). The ruangan blog in the same repo is out of scope. Tokens live on body.pic as --pic-* custom properties.",
+    "colorMeta": {
+      "canopy": {
+        "role": "primary",
+        "displayName": "Canopy Blue",
+        "canonical": "#2453c4",
+        "tonalRamp": [
+          "#091531",
+          "#102558",
+          "#17367f",
+          "#1f47a7",
+          "#5075d0",
+          "#87a0df",
+          "#bdcbed",
+          "#e5eaf8"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Banner Lime",
+        "canonical": "#b8e46c",
+        "tonalRamp": [
+          "#2e391b",
+          "#536731",
+          "#789446",
+          "#9cc25c",
+          "#c6e989",
+          "#d8f0ae",
+          "#eaf7d3",
+          "#f6fced"
+        ]
+      },
+      "tag-yellow": {
+        "role": "secondary",
+        "displayName": "Price-Tag Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#403510",
+          "#735e1c",
+          "#a68929",
+          "#d9b336",
+          "#ffdb65",
+          "#ffe695",
+          "#fff2c5",
+          "#fffae8"
+        ]
+      },
+      "board-ink": {
+        "role": "tertiary",
+        "displayName": "Board Green",
+        "canonical": "#1f5a1c",
+        "tonalRamp": [
+          "#081707",
+          "#0e280d",
+          "#143b12",
+          "#1a4d18",
+          "#4c7b49",
+          "#84a482",
+          "#bccebb",
+          "#e4ebe4"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board White",
+        "canonical": "#fbfbf5",
+        "tonalRamp": [
+          "#3f3f3d",
+          "#71716e",
+          "#a3a39f",
+          "#d5d5d0",
+          "#fcfcf7",
+          "#fdfdfa",
+          "#fefefc",
+          "#fffffe"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#eceee6",
+        "tonalRamp": [
+          "#3b3c3a",
+          "#6a6b67",
+          "#999b96",
+          "#c9cac4",
+          "#f0f1eb",
+          "#f5f6f1",
+          "#f9faf8",
+          "#fdfdfc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#13200f",
+        "tonalRamp": [
+          "#050804",
+          "#090e07",
+          "#0c150a",
+          "#101b0d",
+          "#424d3f",
+          "#7d847b",
+          "#b8bcb7",
+          "#e3e4e2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3b4a34",
+        "tonalRamp": [
+          "#0f130d",
+          "#1b2117",
+          "#263022",
+          "#323f2c",
+          "#626e5d",
+          "#939b8f",
+          "#c4c9c2",
+          "#e7e9e7"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#5d6b56",
+        "tonalRamp": [
+          "#171b16",
+          "#2a3027",
+          "#3c4638",
+          "#4f5b49",
+          "#7d8978",
+          "#a6aea2",
+          "#ced3cc",
+          "#ecedeb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgba(19, 32, 15, 0.1)"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "rgba(19, 32, 15, 0.85)"
+      },
+      "open": {
+        "role": "status",
+        "displayName": "Open Green",
+        "canonical": "#1d8a3a",
+        "tonalRamp": [
+          "#07230f",
+          "#0d3e1a",
+          "#135a26",
+          "#197531",
+          "#4aa161",
+          "#83bf93",
+          "#bbdcc4",
+          "#e4f1e7"
+        ]
+      },
+      "closed": {
+        "role": "status",
+        "displayName": "Closed Red",
+        "canonical": "#c2412f",
+        "tonalRamp": [
+          "#31100c",
+          "#571d15",
+          "#7e2a1f",
+          "#a53728",
+          "#ce6759",
+          "#dd978d",
+          "#edc6c1",
+          "#f8e8e6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "banner": {
+        "displayName": "Banner Caps",
+        "purpose": "Lexend Zetta 600 uppercase for text that would be painted on the stall: hero title, board title, events banner."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sentence-case section headings in running content."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Board sub-heading and size-tag prices."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy; tabular numerals page-wide."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead, about copy, board sub-line."
+      },
+      "label": {
+        "displayName": "Tag Label",
+        "purpose": "Uppercase label inside yellow tags only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cup-drop",
+        "value": "drop-shadow(0 24px 24px rgba(19, 32, 15, 0.22))",
+        "purpose": "filter on the hero cup cutout only."
+      },
+      {
+        "name": "fab-lift",
+        "value": "0 8px 20px -6px rgba(19, 32, 15, 0.45)",
+        "purpose": "Floating directions button on phones."
+      },
+      {
+        "name": "grommet-ring",
+        "value": "0 0 0 3px #c9ccc4, 0 0 0 4px rgba(19, 32, 15, 0.35)",
+        "purpose": "Metal eyelet on a lime banner corner; material cue, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pic-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and the load entrance."
+      },
+      {
+        "name": "hover",
+        "value": "200ms",
+        "purpose": "Colour-only hover transitions."
+      },
+      {
+        "name": "press",
+        "value": "120ms scale(0.97)",
+        "purpose": "Button press; the FAB uses 0.94."
+      },
+      {
+        "name": "cup-settle",
+        "value": "900ms, 150ms delay, from translateY(-20px) rotate(-3deg)",
+        "purpose": "The one load entrance: the cup is set down. Starts visible."
+      },
+      {
+        "name": "nav-in",
+        "value": "200ms fade + 4px drop",
+        "purpose": "Mobile nav panel opening."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation and transitions collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-split",
+        "value": "1100px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "860px"
+      },
+      {
+        "name": "hero-phone",
+        "value": "760px"
+      },
+      {
+        "name": "board-phone",
+        "value": "640px"
+      },
+      {
+        "name": "journey-stack",
+        "value": "480px"
+      },
+      {
+        "name": "full-width-buttons",
+        "value": "420px"
+      }
+    ],
+    "edges": [
+      {
+        "name": "valance-scallop",
+        "value": "mask: radial-gradient(14px 8px at 50% 100%, #0000 98%, #000) 0 100% / 28px 8px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat",
+        "purpose": "Canopy header bottom edge."
+      },
+      {
+        "name": "hand-ruled-border",
+        "value": "outline: 1.5px solid rgba(19, 32, 15, 0.85); outline-offset: -14px",
+        "purpose": "Lime banners; -10px on phones and on the events banner."
+      },
+      {
+        "name": "corrugation",
+        "value": "repeating-linear-gradient(90deg, rgba(19, 32, 15, 0.025) 0 2px, transparent 2px 9px)",
+        "purpose": "Price board surface rib."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on lime: Jalan ke gerai, WhatsApp untuk tempahan.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>Jalan ke gerai</a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 10px; background: #13200f; color: #fff; font-family: 'Lexend', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ink:hover { background: #26391f; } .ds-btn-ink:active { transform: scale(0.97); } .ds-btn-ink:focus-visible { outline: 3px solid #2453c4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Action on canopy blue; turns yellow on hover.",
+      "html": "<div class=\"ds-on-canopy\"><a class=\"ds-btn-light\" href=\"#\">Buka di Google Maps<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-on-canopy { background: #2453c4; padding: 24px; } .ds-btn-light { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 10px; background: #fff; color: #13200f; font-family: 'Lexend', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-light:hover { background: #ffd23f; } .ds-btn-light:active { transform: scale(0.97); } .ds-btn-light:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Price Tag",
+      "kind": "chip",
+      "refersTo": "price-tag",
+      "description": "Yellow tag for prices and free things.",
+      "html": "<span class=\"ds-tag\">Percuma</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 4px; background: #ffd23f; color: #13200f; font-family: 'Lexend', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.6; }"
+    },
+    {
+      "name": "Size Tag",
+      "kind": "custom",
+      "refersTo": "size-tag",
+      "description": "Cup size and price on the board.",
+      "html": "<span class=\"ds-size\"><span class=\"ds-size__label\">Sederhana</span><span class=\"ds-size__price\">RM6</span></span>",
+      "css": ".ds-size { display: inline-flex; flex-direction: column; padding: 8px 14px 10px; border-radius: 6px; background: #ffd23f; color: #13200f; font-family: 'Lexend', system-ui, sans-serif; line-height: 1.1; } .ds-size__label { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; } .ds-size__price { font-size: 2.5rem; font-weight: 600; }"
+    },
+    {
+      "name": "Open / Closed Sign",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Live status from Malaysia time; dot plus text on a white plate.",
+      "html": "<p class=\"ds-status\" data-open=\"true\"><span class=\"ds-status__dot\"></span>Buka sekarang, tutup 5.00 ptg</p>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px 8px 12px; border-radius: 8px; background: #fff; color: #13200f; font-family: 'Lexend', system-ui, sans-serif; font-weight: 500; } .ds-status__dot { width: 10px; height: 10px; border-radius: 50%; background: #5d6b56; } .ds-status[data-open=\"true\"] .ds-status__dot { background: #1d8a3a; } .ds-status[data-open=\"false\"] .ds-status__dot { background: #c2412f; }"
+    },
+    {
+      "name": "Canopy Header",
+      "kind": "nav",
+      "refersTo": "canopy-header",
+      "description": "Sticky blue canopy with scalloped valance edge, section links and lime CTA.",
+      "html": "<header class=\"ds-canopy\"><strong class=\"ds-canopy__brand\">Paman Ice Cream</strong><nav class=\"ds-canopy__nav\"><a class=\"ds-canopy__link\" href=\"#\" aria-current=\"true\">Menu</a><a class=\"ds-canopy__link\" href=\"#\">Kisah Paman</a><a class=\"ds-canopy__cta\" href=\"#\">Jalan ke gerai</a></nav></header>",
+      "css": ".ds-canopy { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 24px 8px; background: #2453c4; color: #fff; font-family: 'Lexend', system-ui, sans-serif; -webkit-mask: radial-gradient(14px 8px at 50% 100%, #0000 98%, #000) 0 100% / 28px 8px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat; mask: radial-gradient(14px 8px at 50% 100%, #0000 98%, #000) 0 100% / 28px 8px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat; } .ds-canopy__brand { font-size: 1.0625rem; font-weight: 600; } .ds-canopy__nav { display: flex; align-items: center; gap: 4px; } .ds-canopy__link { padding: 8px 12px; border-radius: 8px; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.82); text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-canopy__link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); } .ds-canopy__link[aria-current=\"true\"] { color: #fff; background: rgba(255, 255, 255, 0.16); } .ds-canopy__cta { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: 8px; border-radius: 10px; background: #b8e46c; color: #13200f; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-canopy__cta:hover { background: #ffd23f; } .ds-canopy a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Lime Banner",
+      "kind": "card",
+      "refersTo": "lime-banner",
+      "description": "Banner surface with hand-ruled inset border and Lexend Zetta caps.",
+      "html": "<div class=\"ds-banner\"><h2 class=\"ds-banner__title\">Aiskrim untuk majlis</h2><p class=\"ds-banner__text\">Stesen aiskrim kelapa untuk perkahwinan, hari jadi dan acara korporat.</p></div>",
+      "css": ".ds-banner { padding: 40px; background: #b8e46c; color: #13200f; border-radius: 4px; outline: 1.5px solid rgba(19, 32, 15, 0.85); outline-offset: -10px; font-family: 'Lexend', system-ui, sans-serif; } .ds-banner__title { margin: 0; font-family: 'Lexend Zetta', 'Lexend', system-ui, sans-serif; font-size: 2.25rem; font-weight: 600; text-transform: uppercase; line-height: 1.08; } .ds-banner__text { margin: 12px 0 0; color: #3b4a34; font-size: 1.0625rem; line-height: 1.6; }"
+    },
+    {
+      "name": "Price Board",
+      "kind": "card",
+      "refersTo": "price-board",
+      "description": "Corrugated white board with deep-green heading rule.",
+      "html": "<div class=\"ds-board\"><h2 class=\"ds-board__title\">Papan harga</h2><p class=\"ds-board__sub\">Satu rasa, kelapa asli. Tiga saiz cawan.</p></div>",
+      "css": ".ds-board { padding: 32px; background: repeating-linear-gradient(90deg, rgba(19, 32, 15, 0.025) 0 2px, transparent 2px 9px), #fbfbf5; border: 1px solid rgba(19, 32, 15, 0.14); border-radius: 4px; color: #13200f; font-family: 'Lexend', system-ui, sans-serif; } .ds-board__title { margin: 0; padding-bottom: 20px; border-bottom: 2px solid #1f5a1c; color: #1f5a1c; font-family: 'Lexend Zetta', 'Lexend', system-ui, sans-serif; font-size: 2.25rem; font-weight: 600; text-transform: uppercase; line-height: 1.08; } .ds-board__sub { margin: 8px 0 0; color: #3b4a34; font-size: 1.0625rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stall, Head-On",
+    "overview": "The page is Paman's market stall as you see it walking up: a blue canopy across the top, a lime tarp banner with black wide capitals, and a white corrugated price board with yellow tags. Every surface on the page is one of those three physical things, and each keeps its real-world material cues: the canopy's scalloped valance, the banner's hand-ruled inner border and grommets, the board's faint corrugation and deep-green rule.\n\nDensity is relaxed and phone-first. Facts (price, hours, location, open now) sit in fixed, plainly labelled places rather than in decorative cards. Colour is flat and saturated, never graded. Photography is Paman's own: the cutout cup, the stall, the cup held at the stall, the three cup sizes. Motion is a single load moment (the cup is set down) plus colour-only hovers and a press scale.",
+    "keyCharacteristics": [
+      "Three materials only: canopy (blue), banner (lime), board (off-white with yellow tags).",
+      "Wide geometric caps for banner lettering; one geometric sans for everything else.",
+      "Flat colour, no gradients as decoration, no pastel blobs.",
+      "Real photos only; the cup cutout is the one object allowed to cast a shadow.",
+      "Live open/closed sign computed from Malaysia time, repeated wherever hours appear."
+    ],
+    "rules": [
+      {
+        "name": "The Three Materials Rule",
+        "body": "A new surface is canopy, banner or board. If it is none of those, it sits on the ground colour with no fill of its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Yellow Rule",
+        "body": "Yellow marks prices, free things, selection and hover. It never fills a section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Banner Voice Rule",
+        "body": "Lexend Zetta is reserved for text that would be painted on the stall's banner or board: the product name, the board title, the events banner. Section headings in running content stay in Lexend sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Object Rule",
+        "body": "Only physical objects in front of the stall cast shadows (the cup, the floating button). Surfaces never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every new surface as canopy, banner or board, using the world's tokens on `body.pic`.",
+      "**Do** set banner-scale text in Lexend Zetta 600 uppercase, and everything else in Lexend.",
+      "**Do** use Paman's real photos; let only the cup cutout or a floating control cast a shadow.",
+      "**Do** keep hovers colour-only, with a 0.97 press scale, on the stall ease.",
+      "**Do** repeat the live open/closed sign wherever hours appear.",
+      "**Do** keep controls at least 44px tall on phones and full width under 420px."
+    ],
+    "donts": [
+      "**Don't** use gradients, pastel blobs, floating sprinkles or a split dessert-shop hero.",
+      "**Don't** use emoji or stock dessert imagery.",
+      "**Don't** add looping or scroll-driven animation; the cup settling on load is the one entrance.",
+      "**Don't** fill large areas with yellow; it is for tags, selection and hover.",
+      "**Don't** put Lexend Zetta on running section headings or body copy."
+    ]
+  }
+}

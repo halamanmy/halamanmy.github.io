@@ -1,28 +1,26 @@
 ---
 import Logo from "./PIC_Logo.astro";
 import Nav from "./PIC_Nav.astro";
+import Icon from "./PIC_Icon.astro";
 ---
 
+<!-- The stall's blue canopy, with its scalloped valance as the bottom edge -->
 <header class="pic-header" id="pic-header">
-  <div class="pic-header__inner">
-    <a href="/pamanIceCream" class="pic-logo" aria-label="Paman Ice Cream — Laman Utama">
+  <div class="pic-header__inner pic-wrap">
+    <a href="/pamanIceCream" class="pic-brand" aria-label="Paman Ice Cream, laman utama">
       <Logo />
-      <span class="pic-logo__text">
-        <span class="pic-logo__name">Paman Ice Cream</span>
-        <span class="pic-logo__tagline">Shah Alam · Sejak 2024</span>
-      </span>
+      <span class="pic-brand__name">Paman Ice Cream</span>
     </a>
 
     <button
-      class="pic-hamburger"
-      id="pic-hamburger"
+      class="pic-menu-btn"
+      id="pic-menu-btn"
       aria-label="Buka menu"
       aria-controls="pic-nav"
       aria-expanded="false"
     >
-      <span></span>
-      <span></span>
-      <span></span>
+      <span class="pic-menu-btn__open"><Icon name="menu" size={22} /></span>
+      <span class="pic-menu-btn__close"><Icon name="close" size={22} /></span>
     </button>
 
     <Nav />
@@ -34,135 +32,101 @@ import Nav from "./PIC_Nav.astro";
     position: sticky;
     top: 0;
     z-index: 1000;
-    width: 100%;
-    background: rgba(255, 250, 240, 0.72);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    border-bottom: 1px solid transparent;
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .pic-header.is-scrolled {
-    background: rgba(255, 250, 240, 0.92);
-    border-bottom-color: var(--pic-line);
-    box-shadow: 0 8px 24px -16px rgba(20, 48, 27, 0.4);
+    background: var(--pic-canopy);
+    color: #fff;
+    /* Valance: a row of shallow scallops cut from the bottom edge */
+    --scallop: 28px;
+    padding-bottom: 8px;
+    -webkit-mask:
+      radial-gradient(calc(var(--scallop) / 2) 8px at 50% 100%, #0000 98%, #000) 0 100% / var(--scallop) 8px repeat-x,
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat;
+    mask:
+      radial-gradient(calc(var(--scallop) / 2) 8px at 50% 100%, #0000 98%, #000) 0 100% / var(--scallop) 8px repeat-x,
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat;
   }
 
   .pic-header__inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    min-height: 68px;
-    padding: 0 1.5rem;
+    min-height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 16px;
   }
 
-  .pic-logo {
+  .pic-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     text-decoration: none;
+    color: #fff;
     flex-shrink: 0;
   }
-
-  .pic-logo__text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  .pic-brand:hover {
+    color: #fff;
   }
 
-  .pic-logo__name {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--pic-ink);
-    line-height: 1;
+  .pic-brand__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
   }
 
-  .pic-logo__tagline {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--pic-ink-faint);
-    letter-spacing: 0.06em;
-    line-height: 1;
-  }
-
-  /* ── Hamburger (mobile) ── */
-  .pic-hamburger {
+  .pic-menu-btn {
     display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    padding: 10px;
-    background: var(--pic-surface);
-    border: 1px solid var(--pic-line);
-    border-radius: 12px;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--pic-radius-control);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
     cursor: pointer;
-    flex-shrink: 0;
+    transition: background-color 0.2s var(--pic-ease);
+  }
+  .pic-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .pic-menu-btn__close,
+  .pic-menu-btn[aria-expanded="true"] .pic-menu-btn__open {
+    display: none;
+  }
+  .pic-menu-btn[aria-expanded="true"] .pic-menu-btn__close {
+    display: grid;
+  }
+  .pic-menu-btn__open {
+    display: grid;
   }
 
-  .pic-hamburger span {
-    display: block;
-    height: 2px;
-    background: var(--pic-ink);
-    border-radius: 99px;
-    transition:
-      transform 0.25s ease,
-      opacity 0.25s ease;
-  }
-
-  .pic-hamburger[aria-expanded="true"] span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .pic-hamburger[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-  .pic-hamburger[aria-expanded="true"] span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     .pic-header__inner {
       flex-wrap: wrap;
-      padding: 0 1rem;
     }
-    .pic-hamburger {
-      display: flex;
+    .pic-menu-btn {
+      display: grid;
     }
   }
 </style>
 
 <script>
   function initHeader() {
-    const header = document.getElementById("pic-header");
-    const hamburger = document.getElementById("pic-hamburger");
+    const btn = document.getElementById("pic-menu-btn");
     const nav = document.getElementById("pic-nav");
-    if (!header || !hamburger || !nav) return;
+    if (!btn || !nav) return;
 
     const setOpen = (open: boolean) => {
-      hamburger.setAttribute("aria-expanded", String(open));
-      hamburger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-      nav.classList.toggle("pic-nav--open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      nav.classList.toggle("is-open", open);
     };
 
-    hamburger.addEventListener("click", () => {
-      setOpen(hamburger.getAttribute("aria-expanded") !== "true");
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
     });
-
-    // Close menu when a nav link is clicked on mobile
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
-    });
-
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   document.addEventListener("astro:page-load", initHeader);

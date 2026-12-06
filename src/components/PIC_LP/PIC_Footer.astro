@@ -1,7 +1,12 @@
+---
+import Icon from "./PIC_Icon.astro";
+import { MAPS_HREF } from "./links.js";
+---
+
 <!-- In-flow spacer so the fixed footer never covers the last section -->
 <div class="pic-footer-spacer" aria-hidden="true"></div>
 
-<footer class="pic-footer">
+<footer class="pic-footer" data-pic-after-hero>
   <a
     class="pic-footer__link"
     href="https://naquib99.github.io/naquib_portfolio/"
@@ -13,18 +18,16 @@
   </a>
 </footer>
 
-<!-- Floating WhatsApp button (mobile) -->
+<!-- Floating directions button (mobile) -->
 <a
   class="pic-fab"
-  href="https://wa.me/60182876201"
+  data-pic-after-hero
+  href={MAPS_HREF}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="WhatsApp Paman Ice Cream"
+  aria-label="Jalan ke gerai Paman Ice Cream (Google Maps)"
 >
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.999l6.305-1.654A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.875 9.875 0 01-5.032-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.858 9.858 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106c5.438 0 9.894 4.455 9.894 9.894 0 5.438-4.456 9.894-9.894 9.894z"/>
-  </svg>
+  <Icon name="pin" size={26} />
 </a>
 
 <style>
@@ -40,15 +43,15 @@
     transform: translateX(-50%);
     z-index: 998;
     border-radius: 99px;
-    background: rgba(20, 48, 27, 0.7);
+    background: rgba(19, 32, 15, 0.78);
     color: #fff;
     font-size: 0.75rem;
-    letter-spacing: 0.02em;
     white-space: nowrap;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
+    opacity: 0.8;
+    transition:
+      opacity 0.2s var(--pic-ease),
+      visibility 0.2s;
   }
-
   .pic-footer:hover,
   .pic-footer:focus-within {
     opacity: 1;
@@ -58,48 +61,54 @@
   .pic-footer__link:hover {
     display: block;
     padding: 4px 12px;
-    color: #fff !important;
+    color: #fff;
     text-decoration: none;
   }
 
   .pic-footer__credit {
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: var(--pic-green);
+    text-decoration-color: var(--pic-lime);
     text-underline-offset: 2px;
   }
 
-  /* ── Floating WhatsApp ───────────────────────────── */
   .pic-fab {
     display: none;
     position: fixed;
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom));
     z-index: 999;
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     place-items: center;
-    background: var(--pic-wa);
-    color: #fff;
-    box-shadow: 0 10px 24px -8px rgba(37, 211, 102, 0.8);
-    animation: fabPulse 2.8s ease-in-out infinite;
+    background: var(--pic-ink);
+    color: var(--pic-lime);
+    box-shadow: 0 8px 20px -6px rgba(19, 32, 15, 0.45);
+    transition:
+      transform 0.12s var(--pic-ease),
+      opacity 0.2s var(--pic-ease),
+      visibility 0.2s;
   }
-
   .pic-fab:hover {
-    color: #fff !important;
+    color: var(--pic-tag);
   }
 
-  @keyframes fabPulse {
-    0%, 100% { box-shadow: 0 10px 24px -8px rgba(37, 211, 102, 0.8), 0 0 0 0 rgba(37, 211, 102, 0.45); }
-    50% { box-shadow: 0 10px 24px -8px rgba(37, 211, 102, 0.8), 0 0 0 12px rgba(37, 211, 102, 0); }
+  /* Over the hero these would cover its fact strip, so they wait until it has scrolled off */
+  [data-pic-after-hero].is-held {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pic-fab:active {
+    transform: scale(0.94);
   }
 
   @media (max-width: 760px) {
-    /* Sit bottom-left so it never collides with the WhatsApp button */
+    /* Bottom-left so it never collides with the directions button */
     .pic-footer {
       left: 16px;
-      bottom: calc(16px + 17px + env(safe-area-inset-bottom)); /* centred on the FAB */
+      bottom: calc(16px + 16px + env(safe-area-inset-bottom));
       transform: none;
     }
     .pic-footer-spacer {
@@ -110,3 +119,20 @@
     }
   }
 </style>
+
+<script>
+  let heroObserver: IntersectionObserver | undefined;
+
+  function initAfterHero() {
+    heroObserver?.disconnect();
+    const hero = document.getElementById("home");
+    const items = document.querySelectorAll<HTMLElement>("[data-pic-after-hero]");
+    if (!hero || !("IntersectionObserver" in window)) return;
+    heroObserver = new IntersectionObserver(([entry]) => {
+      items.forEach((el) => el.classList.toggle("is-held", entry.isIntersecting));
+    });
+    heroObserver.observe(hero);
+  }
+
+  document.addEventListener("astro:page-load", initAfterHero);
+</script>

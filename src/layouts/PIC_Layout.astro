@@ -43,65 +43,100 @@ const jsonLd = {
 <html lang="ms">
   <head>
     <BaseHead title={title} description={description} permalink={permalink} />
-    <meta name="theme-color" content="#fffaf0" />
+    <meta name="theme-color" content="#2453c4" />
     <link rel="icon" type="image/x-icon" href="/faviconPIC.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Lora:ital,wght@0,500..700;1,500..700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/images/pamanIceCream/iceCream.webp"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/pic/lexend-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/pic/lexend-zetta-latin.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/images/pamanIceCream/iceCream.webp" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="pic">
-    <div class="layout">
-      <Header />
-      <main class="pic-main">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    <a class="pic-skip" href="#menu">Langkau ke menu</a>
+    <Header />
+    <main class="pic-main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/pic/lexend-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/pic/lexend-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Lexend Zetta";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/pic/lexend-zetta-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   /* Tokens live on body.pic so they beat the blog's :root tokens from global.css */
   body.pic {
     color-scheme: light;
 
-    --pic-cream: #fffaf0;
-    --pic-cream-2: #f2fbe8;
-    --pic-surface: #ffffff;
-    --pic-ink: #14301b;
-    --pic-ink-soft: #4d6352;
-    --pic-ink-faint: #7d8f80;
-    --pic-line: #e3ecd9;
+    /* The stall: canopy, banner, price board */
+    --pic-canopy: #2453c4;
+    --pic-lime: #b8e46c;
+    --pic-board: #fbfbf5;
+    --pic-board-ink: #1f5a1c;
+    --pic-tag: #ffd23f;
+    --pic-ground: #eceee6;
 
-    --pic-green: #1dc917; /* brand */
-    --pic-green-deep: #0f7a0c; /* accessible on cream */
-    --pic-green-soft: #c9f5c4;
-    --pic-coconut: #7a4b25;
-    --pic-pink: #ff6b9a;
-    --pic-yellow: #ffd23f;
-    --pic-wa: #25d366;
+    --pic-ink: #13200f;
+    --pic-ink-2: #3b4a34;
+    --pic-ink-3: #5d6b56;
+    --pic-line: rgba(19, 32, 15, 0.1);
+    --pic-line-strong: rgba(19, 32, 15, 0.85);
 
-    --pic-shadow: 0 18px 40px -18px rgba(20, 48, 27, 0.35);
-    --pic-radius: 22px;
+    --pic-open: #1d8a3a;
+    --pic-closed: #c2412f;
 
-    --font-family-sans: "Fredoka", system-ui, sans-serif;
-    --font-family-highlight: "Lora", serif;
+    --pic-radius-control: 10px;
+    --pic-radius-card: 14px;
+    --pic-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --pic-gutter: clamp(1rem, 4vw, 2rem);
+    --pic-max: 1200px;
+
+    --font-family-sans: "Lexend", system-ui, sans-serif;
+    --font-family-banner: "Lexend Zetta", "Lexend", system-ui, sans-serif;
 
     margin: 0;
     font-family: var(--font-family-sans);
-    background-color: var(--pic-cream);
+    font-weight: 400;
+    background-color: var(--pic-ground);
     color: var(--pic-ink);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body.pic ::selection {
+    background: var(--pic-tag);
+    color: var(--pic-ink);
+  }
+
+  html:has(body.pic) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    scrollbar-color: var(--pic-canopy) var(--pic-ground);
   }
 
   /* Neutralise blog typography that leaks in through BaseHead → global.css */
@@ -109,19 +144,23 @@ const jsonLd = {
   body.pic h2,
   body.pic h3 {
     font-family: var(--font-family-sans);
+    color: inherit;
     margin: 0;
+    text-wrap: balance;
   }
   body.pic p,
   body.pic ul,
-  body.pic ol {
+  body.pic ol,
+  body.pic dl {
     font-size: 1rem;
     margin: 0;
-  }
-  body.pic ul {
     padding: 0;
   }
   body.pic li {
     margin: 0;
+  }
+  body.pic a {
+    color: inherit;
   }
   body.pic a:hover {
     color: inherit;
@@ -129,70 +168,151 @@ const jsonLd = {
   body.pic p a {
     box-shadow: none;
   }
-
-  html:has(body.pic) {
-    scroll-behavior: smooth;
-    scroll-padding-top: 72px;
+  body.pic img {
+    max-width: 100%;
   }
 
-  .pic .layout {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overflow-x: clip;
+  body.pic :focus-visible {
+    outline: 3px solid var(--pic-canopy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .pic-skip {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 2000;
+    padding: 8px 16px;
+    border-radius: var(--pic-radius-control);
+    background: var(--pic-tag);
+    color: var(--pic-ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .pic-skip:focus {
+    top: 1rem;
   }
 
   .pic-main {
-    flex: 1;
-    width: 100%;
+    display: block;
+    overflow-x: clip;
   }
 
-  /* Shared section heading pattern */
-  .pic-eyebrow {
+  .pic-wrap {
+    max-width: var(--pic-max);
+    margin-inline: auto;
+    padding-inline: var(--pic-gutter);
+  }
+
+  /* Banner lettering: the stall's wide black capitals */
+  .pic .pic-caps {
+    font-family: var(--font-family-banner);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 1.08;
+  }
+
+  /* Running prose: justified, hyphenated so the lines don't open rivers */
+  .pic .pic-prose {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .pic-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pic-h2 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Buttons */
+  .pic-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--pic-green-deep);
-    background: var(--pic-green-soft);
-    padding: 5px 14px;
-    border-radius: 99px;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: var(--pic-radius-control);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s var(--pic-ease),
+      color 0.2s var(--pic-ease),
+      border-color 0.2s var(--pic-ease),
+      transform 0.12s var(--pic-ease);
   }
-
-  .pic-heading {
-    font-family: var(--font-family-highlight) !important;
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.15;
+  .pic-btn:active {
+    transform: scale(0.97);
+  }
+  .pic-btn svg {
+    flex-shrink: 0;
+  }
+  .pic .pic-btn--ink {
+    background: var(--pic-ink);
+    color: #fff;
+  }
+  .pic .pic-btn--ink:hover {
+    background: #26391f;
+    color: #fff;
+  }
+  .pic .pic-btn--light {
+    background: #fff;
     color: var(--pic-ink);
-    margin-top: 0.75rem !important;
+  }
+  .pic .pic-btn--light:hover {
+    background: var(--pic-tag);
+    color: var(--pic-ink);
   }
 
-  .pic-heading em {
-    font-style: italic;
-    color: var(--pic-green-deep);
+  /* Yellow price tag, as on the stall's board */
+  .pic-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: var(--pic-tag);
+    color: var(--pic-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
   }
 
-  /* Scroll-reveal. JS only hides elements that start below the fold, and uses an
-     animation on `translate` so it never fights a component's own transform/transition. */
-  [data-reveal].reveal-pending {
-    opacity: 0;
+  /* Open / closed sign */
+  .pic-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
   }
-  [data-reveal].is-visible {
-    animation: picReveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .pic-status__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pic-ink-3);
+    flex-shrink: 0;
   }
-  @keyframes picReveal {
-    from {
-      opacity: 0;
-      translate: 0 24px;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
+  .pic-status[data-open="true"] .pic-status__dot {
+    background: var(--pic-open);
+  }
+  .pic-status[data-open="false"] .pic-status__dot {
+    background: var(--pic-closed);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -204,44 +324,27 @@ const jsonLd = {
     .pic *::after {
       animation-duration: 0.01ms !important;
       animation-delay: 0s !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
 </style>
 
 <script>
-  function initReveal() {
-    if (!("IntersectionObserver" in window)) return;
-    const items = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    ).filter((el) => el.getBoundingClientRect().top > window.innerHeight);
-    if (items.length === 0) return;
+  import { myTime, status } from "../components/PIC_LP/hours.js";
 
-    const show = (el: Element) => {
-      el.classList.remove("reveal-pending");
-      el.classList.add("is-visible");
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            show(e.target);
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0 },
-    );
-    items.forEach((el) => {
-      el.classList.add("reveal-pending");
-      io.observe(el);
+  // Fill every open/closed sign and mark today's row in the hours table
+  function initStatus() {
+    const { day, min } = myTime();
+    const s = status(day, min);
+    document.querySelectorAll<HTMLElement>("[data-pic-status]").forEach((el) => {
+      el.dataset.open = String(s.open);
+      const label = el.querySelector("[data-pic-status-text]");
+      if (label) label.textContent = s.text;
     });
-
-    // Failsafe: never leave content hidden (e.g. jump links, print, odd browsers)
-    window.addEventListener("hashchange", () => items.forEach(show), { once: true });
+    document
+      .querySelectorAll<HTMLElement>(`[data-pic-day="${day}"]`)
+      .forEach((row) => row.setAttribute("aria-current", "date"));
   }
 
-  document.addEventListener("astro:page-load", initReveal);
+  document.addEventListener("astro:page-load", initStatus);
 </script>

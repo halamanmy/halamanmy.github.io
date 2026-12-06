@@ -1,344 +1,231 @@
 ---
-// Drop your own images into /public/assets/images/pamanIceCream/
-// and update the imageSrc paths below.
-const services = [
-  {
-    tag: "Gerai Harian",
-    title: "Beli Terus di Gerai",
-    desc: "Singgah dan nikmati aiskrim kelapa segar kami. Gerai kami dibuka setiap petang pada hari tertentu — datang ramai-ramai bersama keluarga!",
-    metaIcon: "clock",
-    meta: "Ahad, Isnin, Rabu, Khamis, Sabtu: 11.30 pagi – 5.00 petang",
-    ctaLabel: "Lokasi kami",
-    ctaHref:
-      "https://www.google.com/maps/dir//Paman+Ice+cream,+Jalan+Nelayan+19%2FB,+Seksyen+19,+40300+Shah+Alam,+Selangor/@2.9665307,101.5361732,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d54ffb23e93:0xb52df45f53d50877!2m2!1d101.5343549!2d3.0493479?entry=ttu&g_ep=EgoyMDI2MDUwNi4wIKXMDSoASAFQAw%3D%3D",
-    ctaExternal: true,
-    imageSrc: "/assets/images/pamanIceCream/stall.webp",
-    // Fallback colour shown while image loads or if missing
-    imageFallback: "#0d1f0d",
-  },
-  {
-    tag: "Tempahan Majlis",
-    title: "Aiskrim untuk Majlis",
-    desc: "Jadikan majlis anda lebih meriah dengan stesen aiskrim kelapa kami. Sesuai untuk perkahwinan, hari jadi, dan acara korporat.",
-    metaIcon: "phone",
-    meta: "Hubungi untuk tempahan",
-    ctaLabel: "WhatsApp kami",
-    ctaHref:
-      "https://wa.me/60182876201?text=Hai%20Paman%2C%20saya%20berminat%20nak%20tempah%20aiskrim%20untuk%20majlis.",
-    ctaExternal: true,
-    imageSrc: "/assets/images/pamanIceCream/event.webp",
-    imageFallback: "#1f0d0d",
-  },
-];
+import Icon from "./PIC_Icon.astro";
+import { DAYS, OPEN_DAYS } from "./hours.js";
+import { MAPS_HREF, WA_EVENT_HREF } from "./links.js";
+
+// Week starting Isnin, as people read a schedule
+const week = [1, 2, 3, 4, 5, 6, 0].map((d) => ({ d, name: DAYS[d], open: OPEN_DAYS.includes(d) }));
 ---
 
-<section id="services" class="services-section">
-  <div class="services-inner">
-    <div class="services-header" data-reveal>
-      <span class="pic-eyebrow">Apa yang kami sediakan</span>
-      <h2 class="pic-heading">Jumpa kami di <em>gerai</em> atau di <em>majlis</em> anda</h2>
+<!-- Under the canopy: when and where -->
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <div class="visit__inner pic-wrap">
+    <div class="visit__copy">
+      <h2 id="visit-title" class="pic-h2">Singgah di gerai</h2>
+
+      <p class="pic-status visit__status" data-pic-status role="status">
+        <span class="pic-status__dot" aria-hidden="true"></span>
+        <span data-pic-status-text>Buka 11.30 pg – 5.00 ptg</span>
+      </p>
+
+      <address class="visit__address">
+        <Icon name="pin" size={20} />
+        <span>Jalan Nelayan 19/B, Seksyen 19,<br />40300 Shah Alam, Selangor</span>
+      </address>
+
+      <a class="pic-btn pic-btn--light" href={MAPS_HREF} target="_blank" rel="noopener noreferrer">
+        Buka di Google Maps
+        <Icon name="arrow" />
+      </a>
     </div>
 
-    <div class="services-grid">
-      {
-        services.map((s) => (
-          <div class="svc-card" data-reveal>
-            <div
-              class="svc-card__bg"
-              style={`background-color:${s.imageFallback};background-image:url('${s.imageSrc}')`}
-              aria-hidden="true"
-            />
+    <table class="hours">
+      <caption class="pic-sr">Waktu operasi gerai</caption>
+      <tbody>
+        {
+          week.map((w) => (
+            <tr data-pic-day={w.d} class:list={{ "is-closed": !w.open }}>
+              <th scope="row">{w.name}</th>
+              <td>{w.open ? "11.30 pg – 5.00 ptg" : "Tutup"}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
 
-            <div class="svc-card__overlay" aria-hidden="true" />
+    <figure class="visit__photo">
+      <img
+        src="/assets/images/pamanIceCream/stall-1600.webp"
+        alt="Gerai Paman Ice Cream dengan kanopi biru, banner hijau dan papan harga"
+        width="1600"
+        height="1200"
+        fetchpriority="low"
+        decoding="async"
+      />
+      <figcaption>Cari kanopi biru dan banner hijau ini</figcaption>
+    </figure>
+  </div>
+</section>
 
-            <div class="svc-card__content">
-              <span class="svc-card__tag">{s.tag}</span>
-              <h3 class="svc-card__title">{s.title}</h3>
-              <p class="svc-card__desc">{s.desc}</p>
-
-              <div class="svc-card__meta">
-                {s.metaIcon === "clock" ? (
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12,6 12,12 16,14" />
-                  </svg>
-                ) : (
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.4 11.8a19.79 19.79 0 01-3.07-8.67A2 2 0 013.3 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.37a16 16 0 006.29 6.29l1.46-1.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                  </svg>
-                )}
-                <span>{s.meta}</span>
-              </div>
-
-              <a
-                href={s.ctaHref}
-                class="svc-card__cta"
-                {...(s.ctaExternal
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                aria-label={`${s.ctaLabel} — ${s.title}`}
-              >
-                {s.ctaLabel} →
-              </a>
-            </div>
-          </div>
-        ))
-      }
+<!-- A smaller banner for event bookings -->
+<section id="events" class="events" aria-labelledby="events-title">
+  <div class="pic-wrap">
+    <div class="events__banner">
+      <div>
+        <h2 id="events-title" class="events__title pic-caps">Aiskrim untuk majlis</h2>
+        <p class="events__text pic-prose">
+          Jadikan majlis anda lebih meriah dengan stesen aiskrim kelapa Paman. Sesuai untuk
+          perkahwinan, hari jadi dan acara korporat. Hubungi kami untuk tempahan.
+        </p>
+      </div>
+      <a class="pic-btn pic-btn--ink" href={WA_EVENT_HREF} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" />
+        WhatsApp untuk tempahan
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-  /* ── Section shell ───────────────────────────────────── */
-  .services-section {
-    width: 100%;
-    padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(5rem, 9vw, 7rem);
-    background: var(--pic-cream);
+  .visit {
+    background: var(--pic-canopy);
     color: #fff;
+    padding: clamp(4rem, 8vw, 6rem) 0;
   }
 
-  .services-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-  }
-
-  /* ── Header ──────────────────────────────────────────── */
-  .services-header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-
-  .services-header .pic-heading {
-    max-width: 26ch;
-    margin-inline: auto !important;
-  }
-
-  /* ── Card grid ───────────────────────────────────────── */
-  .services-grid {
+  .visit__inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "copy hours"
+      "photo photo";
+    gap: 40px clamp(2rem, 6vw, 5rem);
   }
 
-  /* ── Individual card ─────────────────────────────────── */
-  .svc-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--pic-radius);
-    height: 460px;
-    box-shadow: var(--pic-shadow);
-    /* Isolate the stacking context so children z-index works */
-    isolation: isolate;
-  }
-
-  /* Background image layer */
-  .svc-card__bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 0;
-  }
-
-  .svc-card:hover .svc-card__bg {
-    transform: scale(1.07);
-  }
-
-  /* Dark gradient overlay */
-  .svc-card__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.88) 0%,
-      rgba(0, 0, 0, 0.35) 50%,
-      rgba(0, 0, 0, 0.12) 100%
-    );
-    transition: background 0.4s ease;
-    z-index: 1;
-  }
-
-  .svc-card:hover .svc-card__overlay {
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.94) 0%,
-      rgba(0, 0, 0, 0.55) 55%,
-      rgba(0, 0, 0, 0.28) 100%
-    );
-  }
-
-  /* Content layer */
-  .svc-card__content {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
+  .visit__copy {
+    grid-area: copy;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 1.75rem;
+    align-items: flex-start;
+    gap: 24px;
   }
 
-  /* ── Tag pill ────────────────────────────────────────── */
-  .svc-card__tag {
-    display: inline-block;
-    align-self: flex-start;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 99px;
-    border: 0.5px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 0.75rem;
-    font-family: var(--font-family-sans, "Fredoka", system-ui, sans-serif);
-    transition:
-      background 0.3s ease,
-      color 0.3s ease,
-      border-color 0.3s ease;
+  .visit__status {
+    padding: 8px 14px 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--pic-ink);
   }
 
-  .svc-card:hover .svc-card__tag {
-    background: var(--pic-green);
-    border-color: var(--pic-green);
-    color: #fff;
+  .visit__address {
+    display: flex;
+    gap: 12px;
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .visit__address svg {
+    margin-top: 3px;
+    flex-shrink: 0;
   }
 
-  /* ── Title ───────────────────────────────────────────── */
-  .svc-card__title {
-    font-family: var(--font-family-highlight) !important;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #fff;
-    margin: 0 0 0.4rem;
-    line-height: 1.2;
-  }
-
-  /* ── Description — hidden until hover ───────────────── */
-  .svc-card__desc {
-    font-size: 0.95rem !important;
-    color: rgba(255, 255, 255, 0.85);
-    line-height: 1.55;
+  .hours {
+    grid-area: hours;
+    width: 100%;
+    border-collapse: collapse;
+    align-self: start;
     margin: 0;
-    font-family: var(--font-family-sans, "Fredoka", system-ui, sans-serif);
-
-    /* Reveal on hover */
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition:
-      max-height 0.4s ease,
-      opacity 0.35s ease,
-      margin 0.3s ease;
+  }
+  .hours th,
+  .hours td {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 1rem;
+    text-align: left;
+    background: none;
+    color: inherit;
+  }
+  .hours th {
+    font-weight: 500;
+  }
+  .hours td {
+    text-align: right;
+  }
+  .hours tr.is-closed {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .hours tr.is-closed th {
+    font-weight: 400;
+  }
+  .hours tr.is-closed td {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .hours tr[aria-current="date"] {
+    background: var(--pic-lime);
+    color: var(--pic-ink);
+  }
+  .hours tr[aria-current="date"] th::after {
+    content: " · hari ini";
+    font-weight: 400;
   }
 
-  .svc-card:hover .svc-card__desc {
-    max-height: 120px;
-    opacity: 1;
-    margin-bottom: 0.75rem;
+  .visit__photo {
+    grid-area: photo;
+    margin: 0;
+  }
+  .visit__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: var(--pic-radius-card);
+  }
+  .visit__photo figcaption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.75);
   }
 
-  /* ── Meta row (time / contact) ───────────────────────── */
-  .svc-card__meta {
+  .events {
+    padding: clamp(4rem, 8vw, 6rem) 0 clamp(5rem, 9vw, 7rem);
+  }
+
+  .events__banner {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.75);
-    font-family: var(--font-family-sans, "Fredoka", system-ui, sans-serif);
-    margin-top: 0.35rem;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--pic-lime);
+    border-radius: 4px;
+    outline: 1.5px solid var(--pic-line-strong);
+    outline-offset: -10px;
   }
 
-  .svc-card__meta svg {
-    flex-shrink: 0;
-    opacity: 0.6;
+  .events__title {
+    font-size: clamp(1.5rem, 3.6vw, 2.5rem);
   }
 
-  /* ── CTA button — slides up on hover ────────────────── */
-  .svc-card__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 0.9rem;
-    padding: 8px 18px;
-    border-radius: 99px;
-    background: var(--pic-green-deep);
-    border: 1px solid var(--pic-green);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    align-self: flex-start;
-    font-family: var(--font-family-sans, "Fredoka", system-ui, sans-serif);
-
-    /* Hidden until hover */
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease,
-      background 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+  .events__text {
+    margin-top: 12px;
+    max-width: 40rem;
+    color: var(--pic-ink-2);
+    font-size: 1.0625rem;
   }
 
-  .svc-card:hover .svc-card__cta {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .svc-card__cta:hover {
-    background: var(--pic-green);
-    border-color: var(--pic-green);
-    color: #fff !important;
-  }
-
-  /* ── Responsive ──────────────────────────────────────── */
-  @media (max-width: 640px) {
-    .services-section {
-      padding: 4rem 1.25rem 5rem;
-    }
-
-    .services-grid {
+  @media (max-width: 860px) {
+    .visit__inner {
       grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-areas:
+        "copy"
+        "hours"
+        "photo";
     }
-
-    .svc-card {
-      height: 360px;
+    .visit__photo img {
+      aspect-ratio: 4 / 3;
     }
-
+    .events__banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
-  /* Touch devices have no hover, so always show desc and cta */
-  @media (hover: none), (max-width: 640px) {
-    .svc-card__desc {
-      max-height: 160px;
-      opacity: 1;
-      margin-bottom: 0.75rem;
-    }
-
-    .svc-card__cta {
-      opacity: 1;
-      transform: translateY(0);
+  @media (max-width: 420px) {
+    .visit__copy .pic-btn,
+    .events__banner .pic-btn {
+      width: 100%;
     }
   }
 </style>
