@@ -62,14 +62,28 @@ const isActive = (path: string) =>
   /* Full-size links are wider than a phone and make every page scroll sideways */
   @media screen and (max-width: 520px) {
     nav {
-      flex-wrap: wrap;
-      justify-content: center;
+      font-size: 1.05rem;
     }
 
     a {
       margin-left: 0;
       min-width: 0;
-      padding: 10px 8px;
+      padding: 10px 6px;
+    }
+
+    .theme-toggle-container {
+      width: auto;
+      margin-left: 6px;
+    }
+  }
+
+  @media screen and (max-width: 360px) {
+    nav {
+      font-size: 1rem;
+    }
+
+    a {
+      padding-inline: 3px;
     }
   }
 </style>

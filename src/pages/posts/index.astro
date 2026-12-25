@@ -4,18 +4,15 @@ import PageHead from "../../components/PageHead.astro";
 import PostList from "../../components/PostList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "Posts";
-const description = "Latest articles.";
-// Using optional chaining and a fallback for local development
-const site = Astro.site?.href || "http://localhost:4321/";
-const permalink = `${site}posts`;
+const title = "Tech guides and explainers for Malaysia | Ruangan Technology";
+const description = "Phone and laptop buying guides for Malaysia, plus plain explainers on things like petrol prices, from Ruangan Technology.";
 
 const posts = (await getCollection("posts")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink} current="posts">
+<BaseLayout title={title} description={description} permalink={Astro.url.href} current="posts">
   <PageHead mascot>
     <h1>Posts</h1>
     <p>Explore our latest articles and updates.</p>

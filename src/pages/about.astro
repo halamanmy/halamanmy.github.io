@@ -2,17 +2,15 @@
 import PageHead from "../components/PageHead.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "About";
+const title = "About Ruangan Technology";
 const description =
-  "Ruangan Technology builds systems and websites, makes short videos and sometimes writes about tech.";
-const site = Astro.site?.href;
-const permalink = `${site}about`;
+  "What Ruangan Technology does: systems like Dojangi, websites like Paman Ice Cream, short videos on YouTube and tech posts. Email us to get something built.";
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  permalink={permalink}
+  permalink={Astro.url.href}
   current="about"
 >
   <PageHead mascot>

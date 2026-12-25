@@ -5,12 +5,12 @@ import dojangiShot from "../assets/home/dojangi.jpg";
 import pamanShot from "../assets/home/paman.jpg";
 import Mascot from "../components/Mascot.astro";
 import PostList from "../components/PostList.astro";
+import { SITE_TITLE } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Ruangan Technology";
+const title = "Ruangan Technology | Systems, websites and tech videos";
 const description =
-  "Ruangan Technology builds systems and websites, makes short videos and sometimes writes about tech.";
-const permalink = `${Astro.site?.href}`;
+  "Ruangan Technology builds systems and websites in Malaysia, like Dojangi for martial arts clubs. We also make short videos and write about tech.";
 
 const YOUTUBE = "https://www.youtube.com/@ruanganTech";
 const EMAIL = "ruangantech@gmail.com";
@@ -23,6 +23,27 @@ const videos = [
   { id: "cPIEL_HFNIE", title: "Tokyo's Flood Cathedral: why its pillars hold it down" },
   { id: "JN6WWU7IlYw", title: "The Highway That Turns Into a River" },
 ];
+// Tells Google the site's name and which business and channel it belongs to
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE_TITLE,
+      alternateName: ["Ruangan", "Ruangan.My"],
+      url: Astro.site?.href,
+    },
+    {
+      "@type": "Organization",
+      name: SITE_TITLE,
+      description,
+      url: Astro.site?.href,
+      logo: new URL("/assets/logo.webp", Astro.site).href,
+      email: EMAIL,
+      sameAs: [YOUTUBE],
+    },
+  ],
+};
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/oar2.jpg`;
 
 const posts = (await getCollection("posts"))
@@ -30,7 +51,8 @@ const posts = (await getCollection("posts"))
   .slice(0, 4);
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink}>
+<BaseLayout title={title} description={description} permalink={Astro.url.href}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="home">
     <section class="room">
       <div class="copy">

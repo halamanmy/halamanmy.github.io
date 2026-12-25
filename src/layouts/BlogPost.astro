@@ -3,14 +3,30 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "../components/FormattedDate.astro";
 import PageHead from "../components/PageHead.astro";
+import { SITE_TITLE } from "../consts";
 import BaseLayout from "./BaseLayout.astro";
 
 type Props = CollectionEntry<"posts">["data"];
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+
+const publisher = { "@type": "Organization", name: SITE_TITLE, url: Astro.site?.href };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  url: Astro.url.href,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  image: new URL(heroImage?.src ?? "/assets/social.png", Astro.site).href,
+  author: publisher,
+  publisher,
+};
 ---
 
-<BaseLayout title={title} description={description} permalink={Astro.url.href}>
+<BaseLayout title={title} description={description} permalink={Astro.url.href} image={heroImage?.src} type="article">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article>
     <PageHead narrow>
       <h1>{title}</h1>
