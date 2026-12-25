@@ -13,10 +13,10 @@ const isActive = (path: string) =>
     align-items: center;
     display: flex;
     flex: 1;
-    font-family: var(--font-family-sans);
+    font-family: var(--font-marker), sans-serif;
+    font-size: 1.15rem;
     font-weight: 700;
     justify-content: flex-end;
-    text-transform: uppercase;
   }
 
   a {
@@ -59,18 +59,25 @@ const isActive = (path: string) =>
     width: 75px;
   }
 
+  /* Full-size links are wider than a phone and make every page scroll sideways */
   @media screen and (max-width: 520px) {
-    .theme-toggle-container {
-      margin-right: 1em;
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    a {
+      margin-left: 0;
+      min-width: 0;
+      padding: 10px 8px;
     }
   }
 </style>
 
 <nav>
-  <a class={isActive("/") ? "selected" : ""} href="/">home</a>
-  <a class={isActive("/about") ? "selected" : ""} href="/about">about</a>
-  <a class={isActive("/posts") ? "selected" : ""} href="/posts">posts</a>
-  <a class={isActive("/portfolio") ? "selected" : ""} href="https://naquib99.github.io/naquib_portfolio/" target="_blank">portfolio</a>
+  <a class={isActive("/") ? "selected" : ""} href="/">Home</a>
+  <a class={isActive("/about") ? "selected" : ""} href="/about">About</a>
+  <a class={isActive("/posts") ? "selected" : ""} href="/posts">Posts</a>
 
   <div class="theme-toggle-container">
     <ThemeToggleButton client:load />

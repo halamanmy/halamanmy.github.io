@@ -1,88 +1,564 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import dojangiShot from "../assets/home/dojangi.jpg";
+import pamanShot from "../assets/home/paman.jpg";
+import Mascot from "../components/Mascot.astro";
+import PostList from "../components/PostList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = 'Ruangan.My';
-//Change this
-const description = 'The perfect starter for your perfect blog.'; 
-const site = Astro.site?.href;
-const permalink = `${site}`;
+const title = "Ruangan Technology";
+const description =
+  "Ruangan Technology builds systems and websites, makes short videos and sometimes writes about tech.";
+const permalink = `${Astro.site?.href}`;
+
+const YOUTUBE = "https://www.youtube.com/@ruanganTech";
+const EMAIL = "ruangantech@gmail.com";
+
+// shortcut: hand-kept list, newest first; read the channel's RSS feed at build time once uploads outpace site edits
+const videos = [
+  { id: "0DBztK2xLzM", title: "The Road That Carries Water" },
+  { id: "TxJbDNdfwTU", title: "The Lake That Could Have Turned Green" },
+  { id: "HLcBH5Q_PeY", title: "The World's Tallest Towers Almost Stood Somewhere Else" },
+  { id: "cPIEL_HFNIE", title: "Tokyo's Flood Cathedral: why its pillars hold it down" },
+  { id: "JN6WWU7IlYw", title: "The Highway That Turns Into a River" },
+];
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/oar2.jpg`;
+
+const posts = (await getCollection("posts"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink}>
-	<div class="home-container">
-		<div class="home-copy">
-			<h1>Welcome to Ruangan.My</h1>
-			<p>Check out my  <a href="https://naquib99.github.io/naquib_portfolio" target="_blank" rel="noopener">Portfolio</a> to connect.</p>
-		</div>
-	</div>
+  <div class="home">
+    <section class="room">
+      <div class="copy">
+        <h1>Ruangan Technology <span>builds systems, makes videos and sometimes writes.</span></h1>
+        <p>Ruangan is Malay for room. Come in, have a look around.</p>
+        <div class="actions">
+          <a class="button" href={`mailto:${EMAIL}`}>Email us about a project</a>
+          <a class="link" href="#systems">See what we've built</a>
+        </div>
+      </div>
+
+      <div class="desk">
+        <a class="object monitor" href="#systems">
+          <span class="label">Systems</span>
+          <span class="screen">
+            <Image src={dojangiShot} alt="" widths={[400, 800]} sizes="(max-width: 800px) 55vw, 380px" loading="eager" />
+          </span>
+          <span class="stand"></span>
+        </a>
+        <a class="object phone" href="#videos">
+          <span class="label">Videos</span>
+          <span class="screen">
+            <img src={thumb(videos[0].id)} alt="" width="1080" height="1920" />
+          </span>
+        </a>
+        <div class="notes">
+          <a class="label" href="#posts">Posts</a>
+          {
+            posts.slice(0, 2).map((post) => (
+              <a class="note" href={`/posts/${post.id}/`}>
+                {post.data.title}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="figure">
+        <button class="lamp" type="button" aria-label="Switch the room light" title="Switch the room light">
+          <svg viewBox="0 0 120 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path d="M60 -400 L60 140"></path>
+            <path class="bulb" d="M47 178 Q60 196 73 178 Z"></path>
+            <path class="shade" d="M44 140 Q60 134 76 140 L104 177 Q60 184 16 178 Z"></path>
+          </svg>
+        </button>
+        <span class="glow"></span>
+        <Mascot />
+      </div>
+    </section>
+
+    <section id="systems" class="floor">
+      <h2>Systems</h2>
+      <div class="systems">
+        <a class="system" href="https://dojangi.ruangan.my/" target="_blank" rel="noopener">
+          <Image src={dojangiShot} alt="Dojangi home page: registration, schedules and fees in one place" widths={[480, 800, 1280]} sizes="(max-width: 800px) 90vw, 820px" />
+          <h3>Dojangi</h3>
+          <p>Helps martial arts clubs manage registration, attendance, belts and fees. Students and parents see it all from their phones.</p>
+          <span class="link">Visit Dojangi</span>
+        </a>
+        <a class="system" href="/pamanIceCream">
+          <Image src={pamanShot} alt="Paman Ice Cream page with a cup of coconut ice cream" widths={[480, 800, 1280]} sizes="(max-width: 800px) 90vw, 480px" />
+          <h3>Paman Ice Cream</h3>
+          <p>A one-page site for a coconut ice cream stall in Shah Alam, with prices, opening hours and directions.</p>
+          <span class="link">Visit Paman Ice Cream</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="videos" class="floor">
+      <div class="heading">
+        <h2>Videos</h2>
+        <a class="link" href={YOUTUBE} target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+      <ul class="videos">
+        {
+          videos.map((video) => (
+            <li>
+              <a href={`https://www.youtube.com/shorts/${video.id}`} target="_blank" rel="noopener">
+                <img src={thumb(video.id)} alt="" width="1080" height="1920" loading="lazy" />
+                <span>{video.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="posts" class="floor">
+      <div class="heading">
+        <h2>Posts</h2>
+        <a class="link" href="/posts">Read all posts</a>
+      </div>
+      <PostList posts={posts} />
+    </section>
+
+    <section class="contact">
+      <h2>Need something built?</h2>
+      <p>Tell us what you have in mind.</p>
+      <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </section>
+  </div>
 </BaseLayout>
 
+<script>
+  // The lamp drives the header's theme toggle, so the theme has one owner.
+  // Delegated because view transitions replace the page body.
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest(".lamp")) return;
+    const dark = document.documentElement.classList.contains("theme-dark");
+    document
+      .querySelector<HTMLInputElement>(`input[name="theme-toggle"][value="${dark ? "light" : "dark"}"]`)
+      ?.click();
+  });
+</script>
+
 <style>
-  .home-container {
-    align-items: center;
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    margin: 2em 0;
-    min-height: 400px;
+  .home {
+    font-size: 1.125rem;
+    line-height: 1.55;
   }
-
-  .home-copy {
-    flex: 1;
-    padding: 0 1em;
+  .home :is(.label, .note, .email) {
+    font-family: var(--font-marker), sans-serif;
   }
-
-  .home-copy h1 {
-    font-weight: 700;
-    margin-bottom: 0.5em;
-    line-height: 1.3;
+  .home :is(h1, h2, h3, p, ul) {
+    margin: 0;
   }
-
-  .home-copy p {
-    font-size: 1.4em;
+  .home p {
+    font-size: inherit;
+    line-height: inherit;
+    max-width: 60ch;
   }
-
-  .hero-image-container {
-    margin: 0 1em;
-    text-align: center;
+  .home ul {
+    list-style: none;
+    padding: 0;
   }
-
-  .hero-image-container picture {
+  .home li {
+    margin: 0;
+  }
+  .home img {
     display: block;
-    min-height: 250px;
+  }
+  .home a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .home h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+  }
+  .home .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .home a.link:hover,
+  .home a:hover > .link {
+    text-decoration-thickness: 4px;
   }
 
-  .caption {
-    font-size: .8em;
-    font-style: italic;
-    text-align: left;
+  /* Room */
+  .room {
+    --line: 3px solid #111819;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 300px);
+    column-gap: 2rem;
+    margin-top: -1.5rem;
+    padding: 2.5rem 0 1.25rem;
+    border-image: linear-gradient(var(--ink) 0 3px, transparent 3px) fill 0 / 0 / 0 100vmax;
+  }
+  /* The floor strip the desk and mascot stand on */
+  .room::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 72px;
+    border-image: linear-gradient(var(--ink) 0 3px, var(--floor) 3px) fill 0 / 0 / 0 100vmax;
+  }
+  .copy {
+    position: relative;
+  }
+  .home h1 {
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .home h1 span {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.62em;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .copy p {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.5rem;
+  }
+  .home .button {
+    background: var(--lamp);
+    color: #111819;
+    border: var(--line);
+    border-radius: 12px 9px 13px 10px;
+    padding: 0.7em 1.2em;
+    font-weight: 700;
+    transition: background-color 0.15s;
+  }
+  .home .button:hover {
+    background: #fff;
   }
 
-  .hero-image {
+  .desk {
+    position: relative;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr) minmax(0, 2.5fr);
+    align-items: end;
+    gap: 1.75rem;
+    margin-top: 2rem;
+    padding: 0 1.5rem 88px;
+  }
+  /* Desk top and legs */
+  .desk::before,
+  .desk::after {
+    content: "";
+    position: absolute;
+    border: var(--line);
+    background: #fff;
+  }
+  .desk::before {
+    inset: auto 0 72px;
+    height: 18px;
+    border-radius: 4px 6px 5px 3px;
+  }
+  .desk::after {
+    inset: auto 2rem 14px;
+    height: 61px;
+    background: none;
+    border-width: 0 14px;
+    border-color: #111819;
+  }
+  :global(.theme-dark) .desk::after {
+    border-color: #fff;
+  }
+  .label {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .home .desk a:hover .label,
+  .home .desk a.label:hover,
+  .home .note:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .screen {
+    display: block;
+    overflow: hidden;
+    border: 4px solid #111819;
+    background: #111819;
+  }
+  .screen img {
     width: 100%;
-    max-width: 550px;
-    margin-bottom: 1em;
+    height: 100%;
+    object-fit: cover;
+  }
+  .monitor .screen {
+    aspect-ratio: 16 / 10;
+    border-width: 7px;
+    border-radius: 12px 10px 13px 9px;
+  }
+  .stand {
+    display: block;
+    width: 34%;
+    height: 26px;
+    margin: 0 auto;
+    background: #fff;
+    border: var(--line);
+    border-width: 0 3px;
+    clip-path: none;
+    box-shadow: inset 0 -5px #111819;
+  }
+  .phone .screen {
+    aspect-ratio: 9 / 16;
+    border-width: 5px;
+    border-radius: 14px 12px 15px 13px;
+  }
+  .notes {
+    align-self: start;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .notes .label {
+    justify-self: start;
+    margin: 0;
+  }
+  .home .note {
+    background: #fff;
+    color: #111819;
+    border: var(--line);
+    border-radius: 3px 5px 4px 6px;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.3;
+    font-weight: 500;
+    rotate: -1.5deg;
+  }
+  .note:last-child {
+    rotate: 1deg;
   }
 
-  @media (max-width: 1200px) {
-    p {
-      font-size: 1.2em;
-    }
+  .figure {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: end;
+  }
+  .figure > :global(svg) {
+    position: relative;
+    width: 100%;
+  }
+  .lamp {
+    position: absolute;
+    z-index: 1;
+    top: -2.5rem;
+    left: 50%;
+    translate: -50%;
+    width: 130px;
+    height: 170px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    transform-origin: top;
+    transition: rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lamp:hover {
+    rotate: 3deg;
+  }
+  .lamp svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: #fff;
+    stroke: #111819;
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+  .glow {
+    position: absolute;
+    inset: 115px -8% -1.25rem;
+    background: var(--lamp);
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global(.theme-dark) .glow {
+    opacity: 0.28;
+  }
+  :global(.theme-dark) .lamp :is(.shade, .bulb) {
+    fill: var(--lamp);
+  }
 
-    .hero-image {
-      max-width: 400px;
-    }
+  /* Floor */
+  .floor {
+    margin-top: -1px; /* hides the sub-pixel seam between bands */
+    padding: 4rem 0 1.5rem;
+    border-image: linear-gradient(var(--floor) 0 0) fill 0 / 0 / 0 100vmax;
+    scroll-margin-top: 0;
+  }
+  #posts {
+    padding-bottom: 5rem;
+  }
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+  .systems {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+  }
+  .system img,
+  .videos img {
+    width: 100%;
+    border: 3px solid #111819;
+  }
+  .system img {
+    border-radius: 12px 10px 13px 9px;
+  }
+  .system h3 {
+    margin-top: 1rem;
+    font-size: 1.6rem;
+  }
+  .system p {
+    margin: 0.25rem 0 0.75rem;
+  }
+  .home .videos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .videos img {
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 14px 12px 15px 13px;
+  }
+  .videos span {
+    display: block;
+    margin-top: 0.6rem;
+    line-height: 1.35;
+  }
+  .videos a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .contact {
+    padding: 4rem 0 3rem;
+    border-image: linear-gradient(var(--ink) 0 3px, transparent 3px) fill 0 / 0 / 0 100vmax;
+  }
+  .home .contact h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  }
+  .home .email {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+  }
+  .home .email:hover {
+    text-decoration-thickness: 6px;
   }
 
   @media (max-width: 800px) {
-    .home-container {
-      flex-direction: column;
+    .room {
+      grid-template-columns: minmax(0, 1fr) 30%;
+      column-gap: 0.75rem;
+      padding-top: 2rem;
     }
+    .copy {
+      grid-column: 1 / -1;
+    }
+    .home h1 {
+      font-size: clamp(1.9rem, 8.6vw, 3rem);
+    }
+    .desk {
+      grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-inline: 0.6rem;
+      margin-top: 3rem;
+    }
+    .desk::after {
+      inset-inline: 0.75rem;
+      border-width: 0 9px;
+    }
+    .label {
+      font-size: 1.05rem;
+    }
+    .monitor .screen {
+      border-width: 4px;
+    }
+    .phone .screen {
+      border-width: 3px;
+      border-radius: 9px 8px 10px 8px;
+    }
+    .stand {
+      height: 18px;
+    }
+    /* The posts list just below carries the same links */
+    .notes,
+    .lamp,
+    .glow {
+      display: none;
+    }
+    .figure {
+      grid-row: 2;
+    }
+    .systems {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home .videos {
+      grid-template-columns: repeat(5, 44%);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      margin-right: -28px;
+      padding: 4px 28px 1rem 4px;
+    }
+    .videos li {
+      scroll-snap-align: start;
+    }
+  }
 
-    .home-copy {
-      flex: 0;
-      padding-bottom: 2em;
-      text-align: center;
+  @media (prefers-reduced-motion: reduce) {
+    .lamp,
+    .glow {
+      transition: none;
+    }
+    .lamp:hover {
+      rotate: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.home)) {
+      scroll-behavior: smooth;
     }
   }
 </style>

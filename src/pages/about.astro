@@ -1,9 +1,10 @@
 ---
-import AboutHeroImage from "../assets/blog-placeholder-1.jpg";
+import PageHead from "../components/PageHead.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "About";
-const description = "About Ruangan.My.";
+const description =
+  "Ruangan Technology builds systems and websites, makes short videos and sometimes writes about tech.";
 const site = Astro.site?.href;
 const permalink = `${site}about`;
 ---
@@ -14,55 +15,56 @@ const permalink = `${site}about`;
   permalink={permalink}
   current="about"
 >
-  <div class="container">
-    <h1>The Story Behind the "Space"</h1>
-    <figure class="about-image">
-      <img
-        src="/assets/blog-placeholder-1.jpg"
-        alt="Illustration of a notebook"
-        width="330"
-      />
-    </figure>
+  <PageHead mascot>
+    <h1>Ruangan means room</h1>
+    <p>Ruangan Technology is where we build systems, make videos and sometimes write.</p>
+  </PageHead>
+  <div class="page-floor">
+    <div class="text">
+      <h2>Systems and websites</h2>
+      <p>
+        We build systems that take care of the admin. Martial arts clubs use
+        <a href="https://dojangi.ruangan.my/" target="_blank" rel="noopener">Dojangi</a>
+        for registration, attendance, belts and fees. We build websites too, like the one for
+        <a href="/pamanIceCream">Paman Ice Cream</a> in Shah Alam.
+      </p>
 
-    <p style="text-align: justify;">
-      In Malay, Ruangan means "Space" or "Room." I created Ruangan.My to serve
-      as my personal digital workshop—a place where ideas are drafted, systems
-      are built, and technical knowledge is shared.
-    </p>
+      <h2>Videos</h2>
+      <p>
+        Our <a href="https://www.youtube.com/@ruanganTech" target="_blank" rel="noopener">YouTube channel</a>
+        has short videos about towers, tunnels, lakes and roads, and the problems behind them.
+      </p>
 
-    <p style="text-align: justify;">
-      I am <a href="https://naquib99.github.io/naquib_portfolio" target="_blank"
-        >Naquib</a
-      > full-stack developer with a passion for clean code and efficient systems.
-      Whether I'm refactoring a UI with Tailwind or troubleshooting a deep-seated
-      MySQL query, I believe that every digital product should be as elegant on the
-      inside (the code) as it is on the outside (the design).
-    </p>
+      <h2>Posts</h2>
+      <p>
+        We write when there's something worth explaining: which phone or laptop to buy in
+        Malaysia, or why petrol costs more. <a href="/posts">Read the posts</a>.
+      </p>
 
-    <p style="text-align: justify;">
-      Beyond a personal space, Ruangan.My is built for the tech community. Here,
-      I share updates on the latest industry shifts, explore new web frameworks / technology,
-      and break down the in-demand tech stacks that actually get you hired.
-    </p>
+      <h2>How we work</h2>
+      <p>The code you don't see gets as much care as the design you do.</p>
+
+      <h2>Need something built?</h2>
+      <p>
+        Email <a href="mailto:ruangantech@gmail.com">ruangantech@gmail.com</a> and tell us what you have in mind.
+      </p>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  .about-image {
-    float: right;
-    margin: -3em -7em 2em 2em;
-    max-width: 300px;
+  .text {
+    max-width: 42em;
   }
-
-  .about-image img {
-    border-radius: 8px;
-    margin-bottom: 1.5em;
+  .text h2 {
+    margin: 2.25rem 0 0.4rem;
   }
-
-  @media (max-width: 1020px) {
-    .about-image {
-      float: none;
-      margin: 0 auto 2em;
-    }
+  .text h2:first-child {
+    margin-top: 0;
+  }
+  .text p {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
   }
 </style>

@@ -1,0 +1,48 @@
+---
+import Mascot from "./Mascot.astro";
+
+interface Props {
+  mascot?: boolean;
+  narrow?: boolean;
+}
+const { mascot = false, narrow = false } = Astro.props;
+---
+
+<div class:list={["page-head", { narrow }]}>
+  <div class="text"><slot /></div>
+  {mascot && <div class="figure"><Mascot /></div>}
+</div>
+
+<style>
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-top: -1.5rem;
+    border-image: linear-gradient(var(--ink) 0 3px, transparent 3px calc(100% - 3px), var(--ink) 0) fill 0 / 0 / 0 100vmax;
+  }
+  .text {
+    padding: 2.5rem 0;
+  }
+  .text :global(:is(h1, p)) {
+    margin: 0;
+  }
+  .text :global(p) {
+    margin-top: 0.75rem;
+  }
+  .narrow .text {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .figure {
+    flex: none;
+    width: clamp(90px, 14vw, 150px);
+    padding-top: 1.25rem;
+  }
+  .figure :global(svg) {
+    display: block;
+    width: 100%;
+  }
+</style>

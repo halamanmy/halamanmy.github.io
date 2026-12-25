@@ -113,37 +113,20 @@ const tagLabels: Record<string, string> = {
 <style>
   .laptop-card {
     display: grid;
-    grid-template-columns: 36px 1fr auto;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
     gap: 1rem;
     align-items: start;
     padding: 1.125rem 1.25rem;
-    border: 0.5px solid var(--color-border, rgba(0, 0, 0, 0.1));
-    border-radius: 14px;
-    background: var(--color-card, #fff);
-    transition:
-      border-color 0.2s ease,
-      transform 0.15s ease;
-  }
-
-  .laptop-card:hover {
-    border-color: var(--color-border-hover, rgba(0, 0, 0, 0.2));
-    transform: translateY(-1px);
-  }
-
-  .laptop-card--featured {
-    border-color: rgba(24, 95, 165, 0.3);
-    background: var(--color-featured-bg, #fafcff);
-  }
-
-  .laptop-card--featured:hover {
-    border-color: rgba(24, 95, 165, 0.55);
+    border: 2px solid var(--ink);
+    border-radius: 12px 10px 13px 9px;
+    background: var(--card);
   }
 
   /* ── Rank number ─── */
   .laptop-card__rank {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--color-rank, rgba(0, 0, 0, 0.2));
+    color: var(--quiet);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
     padding-top: 3px;
@@ -159,27 +142,25 @@ const tagLabels: Record<string, string> = {
   }
 
   .laptop-card__name {
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 600;
-    color: var(--text-primary, #111);
+    color: var(--ink);
     margin: 0 0 2px;
     line-height: 1.2;
   }
 
-  .laptop-card__tagline {
-    font-size: 13px;
-    color: var(--text-secondary, #666);
+  .laptop-card .laptop-card__tagline {
+    font-size: 16px;
+    color: var(--quiet);
     margin: 0;
     line-height: 1.4;
   }
 
   .laptop-card__badge {
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #0c447c;
-    background: #e6f1fb;
+    color: #111819;
+    background: var(--lamp);
     padding: 3px 8px;
     border-radius: 99px;
     white-space: nowrap;
@@ -201,21 +182,21 @@ const tagLabels: Record<string, string> = {
   }
 
   .laptop-card__spec dt {
-    font-size: 11px;
+    font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-tertiary, #aaa);
+    color: var(--quiet);
     font-weight: 500;
   }
 
   .laptop-card__spec dd {
-    font-size: 12px;
-    color: var(--text-secondary, #555);
+    font-size: 15px;
+    color: var(--quiet);
     margin: 0;
   }
 
   .laptop-card__spec--highlight dd {
-    color: var(--text-primary, #222);
+    color: var(--ink);
     font-style: italic;
   }
 
@@ -227,7 +208,7 @@ const tagLabels: Record<string, string> = {
   }
 
   .laptop-card__tag {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     padding: 2px 9px;
     border-radius: 99px;
@@ -267,10 +248,10 @@ const tagLabels: Record<string, string> = {
     min-width: 110px;
   }
 
-  .laptop-card__price {
-    font-size: 15px;
+  .laptop-card .laptop-card__price {
+    font-size: 19px;
     font-weight: 700;
-    color: var(--text-primary, #111);
+    color: var(--ink);
     margin: 0;
     white-space: nowrap;
   }
@@ -279,12 +260,12 @@ const tagLabels: Record<string, string> = {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 500;
     padding: 6px 13px;
     border-radius: 8px;
-    border: 0.5px solid rgba(0, 0, 0, 0.15);
-    color: var(--text-primary, #111);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     background: transparent;
     text-decoration: none;
     white-space: nowrap;
@@ -294,103 +275,28 @@ const tagLabels: Record<string, string> = {
   }
 
   .laptop-card__buy:hover {
-    background: var(--color-background-secondary, #f5f5f3);
-    border-color: rgba(0, 0, 0, 0.25);
+    background: var(--lamp);
+    color: #111819;
   }
 
   /* ── Responsive ─── */
   @media (max-width: 560px) {
     .laptop-card {
-      grid-template-columns: 28px 1fr;
-      grid-template-rows: auto auto;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .laptop-card__header {
+      flex-wrap: wrap;
     }
 
     .laptop-card__cta {
       grid-column: 2;
-      flex-direction: row;
+      flex-flow: row wrap;
       align-items: center;
       justify-content: space-between;
       min-width: unset;
-    }
-  }
-
-  /* ── Dark mode ─── */
-  @media (prefers-color-scheme: dark) {
-    .laptop-card {
-      background: #1c1c1a;
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .laptop-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .laptop-card--featured {
-      background: #161c24;
-      border-color: rgba(55, 138, 221, 0.25);
-    }
-
-    .laptop-card--featured:hover {
-      border-color: rgba(55, 138, 221, 0.5);
-    }
-
-    .laptop-card__rank {
-      color: rgba(255, 255, 255, 0.18);
-    }
-
-    .laptop-card__name {
-      color: #f0f0ee;
-    }
-
-    .laptop-card__tagline {
-      color: #999;
-    }
-
-    .laptop-card__spec dd {
-      color: #888;
-    }
-
-    .laptop-card__spec--highlight dd {
-      color: #ccc;
-    }
-
-    .laptop-card__price {
-      color: #f0f0ee;
-    }
-
-    .laptop-card__buy {
-      color: #ddd;
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .laptop-card__buy:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .laptop-card__tag--web {
-      background: #0c447c;
-      color: #b5d4f4;
-    }
-    .laptop-card__tag--backend {
-      background: #633806;
-      color: #fac775;
-    }
-    .laptop-card__tag--mobile {
-      background: #3c3489;
-      color: #cecbf6;
-    }
-    .laptop-card__tag--nomad {
-      background: #085041;
-      color: #9fe1cb;
-    }
-    .laptop-card__tag--budget {
-      background: #2c2c2a;
-      color: #b4b2a9;
-    }
-    .laptop-card__tag--ios {
-      background: #72243e;
-      color: #f4c0d1;
     }
   }
 </style>
